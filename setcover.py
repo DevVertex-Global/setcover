@@ -21,6 +21,7 @@ RED = "\033[91m"
 BOLD = "\033[1m"
 RESET = "\033[0m"
 
+
 def show_banner():
     banner = f"""{CYAN}{BOLD}
  ██████╗ ███████╗██╗   ██╗██╗   ██╗███████╗██████╗ ████████╗███████╗██╗  ██╗
@@ -40,12 +41,14 @@ def show_banner():
 """
     print(banner)
 
+
 def find_any_image(folder):
     for fname in sorted(os.listdir(folder), key=lambda s: s.lower()):
         full = os.path.join(folder, fname)
         if os.path.isfile(full) and fname.lower().endswith(IMAGE_EXTS):
             return full
     return None
+
 
 def get_mime(img_path):
     ext = os.path.splitext(img_path)[1].lower()
@@ -60,6 +63,7 @@ def get_mime(img_path):
     }
     return mime_map.get(ext, "image/jpeg")
 
+
 def embed_mp3(audio_path, img_data, mime):
     audio = MP3(audio_path, ID3=ID3)
     try:
@@ -73,16 +77,18 @@ def embed_mp3(audio_path, img_data, mime):
             mime=mime,
             type=3,
             desc="Cover",
-            data=img_data
+            data=img_data,
         )
     )
     audio.save()
+
 
 def embed_m4a(audio_path, img_data, ext):
     audio = MP4(audio_path)
     fmt = MP4Cover.FORMAT_PNG if ext == ".png" else MP4Cover.FORMAT_JPEG
     audio["covr"] = [MP4Cover(img_data, imageformat=fmt)]
     audio.save()
+
 
 def embed_flac(audio_path, img_data, mime):
     audio = FLAC(audio_path)
@@ -95,6 +101,7 @@ def embed_flac(audio_path, img_data, mime):
     audio.add_picture(pic)
     audio.save()
 
+
 def embed_ogg(audio_path, img_data, mime):
     audio = OggVorbis(audio_path)
     pic = Picture()
@@ -106,13 +113,14 @@ def embed_ogg(audio_path, img_data, mime):
     audio["metadata_block_picture"] = [encoded]
     audio.save()
 
+
 def main():
     show_banner()
     folder = os.getcwd()
     cover_path = find_any_image(folder)
 
     if not cover_path:
-        print(f"{RED}এই ফোল্ডারে কোনো ছবি পাওয়া যায়নি!{RESET}")
+        print(f"{RED}No image file found in the current folder!{RESET}")
         sys.exit(1)
 
     with open(cover_path, "rb") as f:
@@ -120,7 +128,7 @@ def main():
 
     img_ext = os.path.splitext(cover_path)[1].lower()
     mime = get_mime(cover_path)
-    print(f"{YELLOW}অটো-সিলেক্টেড ছবি:{RESET} {os.path.basename(cover_path)}\n")
+    print(f"{YELLOW}Auto-selected image:{RESET} {os.path.basename(cover_path)}\n")
 
     done = 0
     for fname in sorted(os.listdir(folder), key=lambda s: s.lower()):
@@ -143,7 +151,8 @@ def main():
             except Exception as e:
                 print(f"{RED}[x] {fname} -> {e}{RESET}")
 
-    print(f"\n{CYAN}{BOLD}কাজ শেষ! {done}টি গানে ছবি যুক্ত করা হয়েছে।{RESET}")
+    print(f"\n{CYAN}{BOLD}Done! Cover art embedded into {done} audio file(s).{RESET}")
+
 
 if __name__ == "__main__":
     main()
