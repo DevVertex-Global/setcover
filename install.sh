@@ -5,21 +5,27 @@ echo "=========================================="
 echo "   DevVertex Global - SetCover Installer   "
 echo "=========================================="
 
-SCRIPT_SRC="/sdcard/DevVertex/setcover.py"
+REPO_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+SCRIPT_SRC="$REPO_DIR/setcover.py"
 BIN_TARGET="$PREFIX/bin/setcover"
 
 if [ ! -f "$SCRIPT_SRC" ]; then
-    echo "[x] $SCRIPT_SRC পাওয়া যায়নি! আগে setcover.py ফাইলটি ওই ফোল্ডারে রাখুন।"
+    echo "[x] setcover.py not found in $REPO_DIR"
     exit 1
 fi
 
-echo "[*] Python ও mutagen চেক/ইনস্টল করা হচ্ছে..."
-pkg update -y && pkg install python -y
+echo "[*] Checking/installing Python and mutagen..."
+if command -v pkg >/dev/null 2>&1; then
+    pkg update -y && pkg install python -y
+elif command -v apt-get >/dev/null 2>&1; then
+    sudo apt-get update -y && sudo apt-get install -y python3 python3-pip
+fi
+
 pip install -q mutagen
 
-echo "[*] গ্লোবাল কমান্ড 'setcover' তৈরি করা হচ্ছে..."
+mkdir -p "$(dirname "$BIN_TARGET")"
 cat << EOF > "$BIN_TARGET"
-#!/data/data/com.termux/files/usr/bin/env python3
+#!/usr/bin/env python3
 import runpy
 runpy.run_path("$SCRIPT_SRC", run_name="__main__")
 EOF
@@ -27,4 +33,4 @@ EOF
 chmod +x "$BIN_TARGET"
 
 echo ""
-echo "[✓] সব সেটআপ সম্পন্ন! এখন যেকোনো ফোল্ডারে গিয়ে শুধু 'setcover' লিখলেই চলবে।"
+echo "[✓] Setup complete! You can now run 'setcover' from any folder."
