@@ -9,26 +9,40 @@
 [![Platform](https://img.shields.io/badge/Platform-Termux%20%7C%20Linux-FF2E93?style=for-the-badge&logo=android&logoColor=white)](https://termux.dev/)
 [![License](https://img.shields.io/badge/License-Open%20Source-00E676?style=for-the-badge)](#)
 
-**যেকোনো ফোল্ডারে থাকা একাধিক অডিও ফাইলে এক কমান্ডেই যেকোনো নামের ও ফরম্যাটের কভার ছবি যুক্ত করার স্মার্ট CLI টুল।**
+**A lightweight CLI tool that automatically embeds a cover image as album/cover artwork into all audio files inside a target folder with a single command.**
 
 </div>
 
 ---
 
-## ✨ মূল বৈশিষ্ট্য (Key Features)
+## 📌 What This Tool Does
 
-* 🎨 **রঙিন ব্র্যান্ড ব্যানার:** চালু হলেই টার্মিনালে **DevVertex Global** ব্লক ব্যানার ও GitHub লিংক প্রদর্শন করে।
-* 🖼️ **ছবির নাম পরিবর্তনের ঝামেলা নেই:** ফোল্ডারে যেকোনো নামে থাকা ছবি (`.jpg`, `.jpeg`, `.png`, `.webp`, `.bmp`, `.gif`, `.tiff`) অটোমেটিক খুঁজে নেয়।
-* 📦 **ব্যাচ প্রসেসিং:** একসাথে ১০ বা ১০০+ অডিও ফাইলে কয়েক সেকেন্ডেই কভার আর্ট এম্বেড করে।
-* 🎧 **একাধিক অডিও ফরম্যাট সাপোর্ট:** `.mp3`, `.m4a`, `.flac`, `.ogg`, এবং `.opus` ফাইলে কাজ করে।
-* 🚀 **এক ক্লিকে সেটআপ:** `install.sh` দিয়ে সহজেই `setcover` গ্লোবাল কমান্ড তৈরি করা যায়।
+Instead of manually adding cover art to dozens or hundreds of audio files one by one:
+
+1. Displays a colored **DevVertex Global** ASCII banner and repository link when launched.
+2. Scans your **current working directory** and automatically detects the first available image file (no specific filename or renaming required).
+3. Embeds that image directly into the metadata (`APIC` / cover art tag) of every supported audio file in that same folder.
+4. Prints a clear status log for each processed file and shows the total count of updated tracks.
 
 ---
 
-## 📁 প্রজেক্ট ফাইল স্ট্রাকচার
+## ✨ Key Features
+
+* 🎨 **Custom Terminal Banner:** Shows a colorful **DevVertex Global** header on startup.
+* 🖼️ **Any Image Name & Format:** Works with any filename and formats such as `.jpg`, `.jpeg`, `.png`, `.webp`, `.bmp`, `.gif`, and `.tiff`.
+* 🎧 **Multiple Audio Formats:** Supports `.mp3`, `.m4a`, `.flac`, `.ogg`, and `.opus`.
+* ⚡ **Batch Processing:** Updates multiple audio files in one run.
+* 🛠️ **One-Script Setup (`install.sh`):** Installs required dependencies (`python` and `mutagen`) and registers the global `setcover` command.
+
+---
+
+## 📁 Folder & File Structure
+
+### 1. Project Repository Folder (Tool Files)
+Keep the tool's source and setup files together in your project folder (for example, `SetCover/`):
 
 ```text
-DevVertex/
-├── setcover.py    # মূল Python CLI টুল
-├── install.sh     # অটোমেটিক ইনস্টলার স্ক্রিপ্ট
-└── README.md      # ডকুমেন্টেশন ও ব্যবহারের গাইড
+SetCover/
+├── setcover.py    # Main Python script that finds the image and embeds cover art
+├── install.sh     # Setup script that installs dependencies and creates the 'setcover' command
+└── README.md      # Documentation and usage guide
