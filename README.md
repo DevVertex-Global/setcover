@@ -1,48 +1,194 @@
-<div align="center">
+🎵 SetCover CLI
 
-# 🎵 SetCover CLI — DevVertex Global
+Automatically Embed Album Artwork into Your Audio Files
 
-### ⚡ Auto Audio Cover Art & Metadata Embedder for Termux & Linux
+SetCover is a lightweight Python-based command-line utility by DevVertex Global that automatically embeds cover images into audio file metadata.
 
-[![Organization](https://img.shields.io/badge/Org-DevVertex%20Global-00E5FF?style=for-the-badge&logo=github)](https://github.com/DevVertex-Global)
-[![Python](https://img.shields.io/badge/Python-3.x-FFD43B?style=for-the-badge&logo=python&logoColor=black)](https://www.python.org/)
-[![Platform](https://img.shields.io/badge/Platform-Termux%20%7C%20Linux-FF2E93?style=for-the-badge&logo=android&logoColor=white)](https://termux.dev/)
-[![License](https://img.shields.io/badge/License-Open%20Source-00E676?style=for-the-badge)](#)
+Instead of manually adding album artwork to individual tracks, SetCover scans your current working directory, detects an available image, and embeds it into supported audio files in one execution.
 
-**A lightweight CLI tool that automatically embeds a cover image as album/cover artwork into all audio files inside a target folder with a single command.**
-
-</div>
+Designed primarily for Termux and Linux environments, SetCover makes managing audio album artwork simple and efficient.
 
 ---
 
-## 📌 What This Tool Does
+✨ Features
 
-Instead of manually adding cover art to dozens or hundreds of audio files one by one:
-
-1. Displays a colored **DevVertex Global** ASCII banner and repository link when launched.
-2. Scans your **current working directory** and automatically detects the first available image file (no specific filename or renaming required).
-3. Embeds that image directly into the metadata (`APIC` / cover art tag) of every supported audio file in that same folder.
-4. Prints a clear status log for each processed file and shows the total count of updated tracks.
-
----
-
-## ✨ Key Features
-
-* 🎨 **Custom Terminal Banner:** Shows a colorful **DevVertex Global** header on startup.
-* 🖼️ **Any Image Name & Format:** Works with any filename and formats such as `.jpg`, `.jpeg`, `.png`, `.webp`, `.bmp`, `.gif`, and `.tiff`.
-* 🎧 **Multiple Audio Formats:** Supports `.mp3`, `.m4a`, `.flac`, `.ogg`, and `.opus`.
-* ⚡ **Batch Processing:** Updates multiple audio files in one run.
-* 🛠️ **One-Script Setup (`install.sh`):** Installs required dependencies (`python` and `mutagen`) and registers the global `setcover` command.
+- 🎨 Custom Terminal Banner – Displays a colorful DevVertex Global banner when launched.
+- 🖼️ Automatic Image Detection – Automatically finds the first supported image in the current directory.
+- 🎧 Multiple Audio Formats – Supports MP3, M4A, FLAC, OGG, and OPUS file extensions.
+- 📁 Batch Processing – Processes multiple audio files in a single execution.
+- 🔄 Automatic Metadata Embedding – Embeds artwork directly into audio metadata.
+- 🧹 Artwork Replacement – Replaces existing embedded artwork in supported formats where implemented.
+- 📊 Processing Status – Displays individual success or error messages for each audio file.
+- ⚡ Simple Installation – Includes an installation script to configure the "setcover" command.
 
 ---
 
-## 📁 Folder & File Structure
+📂 Supported Formats
 
-### 1. Project Repository Folder (Tool Files)
-Keep the tool's source and setup files together in your project folder (for example, `SetCover/`):
+Audio Formats
 
-```text
-SetCover/
-├── setcover.py    # Main Python script that finds the image and embeds cover art
-├── install.sh     # Setup script that installs dependencies and creates the 'setcover' command
-└── README.md      # Documentation and usage guide
+Format| Extension
+MPEG Audio| ".mp3"
+MPEG-4 Audio| ".m4a"
+Free Lossless Audio Codec| ".flac"
+Ogg Vorbis| ".ogg"
+Ogg Opus| ".opus"
+
+Image Formats
+
+Image Format| Extension
+JPEG| ".jpg", ".jpeg"
+PNG| ".png"
+WebP| ".webp"
+Bitmap| ".bmp"
+GIF| ".gif"
+TIFF| ".tiff"
+
+Note: Image and audio extension recognition does not guarantee that every format combination is supported by every audio container or metadata implementation. Individual files may fail during processing.
+
+---
+
+📋 Requirements
+
+- Termux or a Linux-based environment
+- Python 3
+- pip
+- Mutagen Python library
+
+The installation script automatically attempts to install Python and Mutagen.
+
+---
+
+🚀 Installation
+
+1. Clone the Repository
+
+git clone https://github.com/DevVertex-Global/setcover.git
+
+2. Navigate to the Project Directory
+
+cd setcover
+
+3. Run the Installer
+
+chmod +x install.sh
+./install.sh
+
+The installer will:
+
+1. Check for the Python environment.
+2. Install Python if necessary.
+3. Install the Mutagen library.
+4. Create the "setcover" executable.
+5. Register the command in the configured binary directory.
+
+After installation, you can use "setcover" from any directory.
+
+Note: The included installer is primarily configured for Termux. Standard Linux users may need to install dependencies manually and configure the executable path.
+
+---
+
+💻 Usage
+
+Step 1: Prepare Your Music Folder
+
+Place your audio files and at least one supported image in the same directory.
+
+Example:
+
+Music/
+├── cover.jpg
+├── song1.mp3
+├── song2.mp3
+├── song3.flac
+├── song4.m4a
+└── song5.ogg
+
+Step 2: Open the Music Directory
+
+cd Music
+
+Step 3: Execute SetCover
+
+setcover
+
+That's it!
+
+SetCover automatically detects an image and embeds it into the supported audio files in the current directory.
+
+---
+
+⚙️ How It Works
+
+SetCover follows a simple automated workflow:
+
+1. Displays the DevVertex Global terminal banner.
+2. Scans the current working directory.
+3. Searches for the first supported image file, sorted alphabetically by filename (case-insensitive).
+4. Reads the selected image into memory.
+5. Identifies supported audio files in the same directory.
+6. Embeds the image into each audio file using Mutagen.
+7. Displays processing results for individual files.
+8. Reports the total number of successfully processed audio files.
+
+Metadata Handling
+
+SetCover uses format-specific metadata methods:
+
+- MP3: ID3 APIC cover artwork frame.
+- M4A: MP4 "covr" metadata atom.
+- FLAC: Embedded FLAC picture metadata.
+- OGG: Base64-encoded "METADATA_BLOCK_PICTURE" metadata.
+
+---
+
+📁 Project Structure
+
+setcover/
+│
+├── setcover.py    # Main Python application
+├── install.sh     # Installation script
+└── README.md      # Project documentation
+
+---
+
+⚠️ Important Notes
+
+- Keep at least one supported image in the target directory.
+- SetCover processes files in the current directory, not recursively through subdirectories.
+- If multiple images exist, the alphabetically first matching image is selected.
+- Existing artwork may be replaced during processing.
+- Processing errors for individual files are displayed in the terminal.
+- Always keep a backup of important audio files before modifying their metadata.
+- The number of successfully processed files is displayed when execution finishes.
+
+---
+
+🛠️ Technologies Used
+
+- Python 3 – Core programming language.
+- Mutagen – Audio metadata manipulation.
+- Bash – Installation automation.
+- ANSI Escape Codes – Colored terminal output.
+
+---
+
+👨‍💻 Developer
+
+DevVertex Global
+
+GitHub: https://github.com/DevVertex-Global
+
+Repository: https://github.com/DevVertex-Global/setcover
+
+---
+
+📜 License
+
+Please refer to the repository for licensing information.
+
+---
+
+<p align="center">
+  **Made with ❤️ by DevVertex Global**
+</p>
